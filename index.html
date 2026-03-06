@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Dorée — Haute Pâtisserie</title>
+<link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+
+/* ══════════════════════════════════════════
+   TOKENS
+══════════════════════════════════════════ */
+:root {
+  --ink:        #080808;
+  --ink-soft:   #111111;
+  --ink-mid:    #1c1c1c;
+  --gold:       #c9a84c;
+  --gold-light: #e2c97e;
+  --gold-pale:  #f5ead4;
+  --champagne:  #f9f3e8;
+  --white:      #ffffff;
+  --off:        #fafaf8;
+  --silver:     #888880;
+  --border:     rgba(201,168,76,.18);
+}
+
+/* ══════════════════════════════════════════
+   RESET & BASE
+══════════════════════════════════════════ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Didact Gothic', sans-serif;
+  background: var(--off);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ══════════════════════════════════════════
+   UTILITY
+══════════════════════════════════════════ */
+.serif      { font-family: 'Cormorant Garamond', serif; }
+.serif-it   { font-family: 'Cormorant Garamond', serif; font-style: italic; }
+
+/* ══════════════════════════════════════════
+   ANNOUNCEMENT BAR
+══════════════════════════════════════════ */
+.topbar {
+  background: var(--ink);
+  display: flex; justify-content: center; align-items: center;
+  gap: 2rem; padding: .6rem 5%;
+  overflow: hidden;
+}
+.topbar-item {
+  font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(255,255,255,.45); white-space: nowrap;
+  display: flex; align-items: center; gap: .5rem;
+}
+.topbar-item strong { color: var(--gold); font-weight: 400; }
+.topbar-sep { color: var(--gold); opacity: .4; }
+
+/* ══════════════════════════════════════════
+   NAV
+══════════════════════════════════════════ */
+nav {
+  position: sticky; top: 0; z-index: 300;
+  background: rgba(250,250,248,.97);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+  height: 74px; padding: 0 5%;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 300; letter-spacing: .12em;
+  color: var(--ink); text-transform: uppercase;
+}
+.nav-logo span {
+  display: block; font-size: .6rem; font-weight: 400;
+  letter-spacing: .35em; color: var(--gold); margin-top: .1rem;
+  font-family: 'Didact Gothic', sans-serif;
+}
+.nav-center {
+  display: flex; gap: 0; list-style: none; align-items: center;
+}
+.nav-center a {
+  display: block; text-decoration: none; color: var(--silver);
+  font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+  padding: .5rem 1.1rem; transition: color .25s; position: relative;
+}
+.nav-center a::after {
+  content: ''; position: absolute; bottom: -.1rem; left: 50%; right: 50%;
+  height: 1px; background: var(--gold); transition: all .3s;
+}
+.nav-center a:hover { color: var(--ink); }
+.nav-center a:hover::after { left: 1.1rem; right: 1.1rem; }
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+.btn-reserve {
+  background: var(--ink); color: var(--champagne);
+  border: none; padding: .6rem 1.6rem;
+  font-family: 'Didact Gothic', sans-serif;
+  font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+  cursor: pointer; text-decoration: none; display: inline-block;
+  transition: all .3s;
+}
+.btn-reserve:hover { background: var(--gold); color: var(--ink); }
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; background: none; border: none;
+}
+.hamburger span {
+  display: block; height: 1px; background: var(--ink);
+  transition: all .3s;
+}
+.hamburger span:nth-child(1) { width: 24px; }
+.hamburger span:nth-child(2) { width: 18px; }
+.hamburger span:nth-child(3) { width: 24px; }
+
+/* ══════════════════════════════════════════
+   MOBILE MENU
+══════════════════════════════════════════ */
+.mobile-menu {
+  display: none; position: fixed; inset: 0;
+  background: var(--ink); z-index: 200;
+  flex-direction: column; justify-content: center; align-items: center; gap: 2rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem; font-weight: 300; font-style: italic;
+  text-decoration: none; color: rgba(255,255,255,.7);
+  letter-spacing: .04em; transition: color .3s;
+}
+.mobile-menu a:hover { color: var(--gold); }
+.mobile-close {
+  position: absolute; top: 2rem; right: 5%;
+  background: none; border: none;
+  color: rgba(255,255,255,.5); font-size: 1.2rem;
+  cursor: pointer; letter-spacing: .12em;
+  font-family: 'Didact Gothic', sans-serif;
+  font-size: .7rem; text-transform: uppercase;
+}
+
+/* ══════════════════════════════════════════
+   HERO — FULL EDITORIAL IMMERSIVE
+══════════════════════════════════════════ */
+.hero {
+  position: relative; height: 100vh;
+  display: flex; align-items: flex-end;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1800&auto=format&fit=crop&q=90') center/cover no-repeat;
+}
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(to top,  rgba(8,8,8,1) 0%, rgba(8,8,8,.7) 30%, rgba(8,8,8,.1) 65%, transparent 100%),
+    linear-gradient(to right, rgba(8,8,8,.3) 0%, transparent 60%);
+}
+/* Gold grain texture */
+.hero-grain {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+.hero-content {
+  position: relative; z-index: 3;
+  padding: 0 6% 7%;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: flex-end; gap: 4rem; width: 100%;
+}
+.hero-left-text {}
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 1rem;
+  font-size: .65rem; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 2rem;
+}
+.hero-eyebrow::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 6.5vw, 7rem);
+  font-weight: 300; line-height: 1.0;
+  color: var(--white); letter-spacing: -.01em;
+}
+.hero h1 em {
+  display: block; font-style: italic;
+  color: var(--gold-light); font-weight: 300;
+}
+.hero-right-text {
+  display: flex; flex-direction: column;
+  align-items: flex-start; justify-content: flex-end;
+  gap: 1.5rem;
+}
+.hero p {
+  font-size: 1rem; font-weight: 400;
+  color: rgba(255,255,255,.5);
+  line-height: 1.9; max-width: 340px;
+}
+.hero-btns { display: flex; gap: .8rem; flex-wrap: wrap; }
+.btn-champagne {
+  background: var(--gold); color: var(--ink);
+  padding: .9rem 2.4rem; border: none;
+  font-family: 'Didact Gothic', sans-serif;
+  font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+  cursor: pointer; text-decoration: none; display: inline-block;
+  transition: all .35s;
+}
+.btn-champagne:hover {
+  background: var(--gold-light);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(201,168,76,.35);
+}
+.btn-ghost-white {
+  background: transparent; color: rgba(255,255,255,.6);
+  padding: .9rem 2rem; border: 1px solid rgba(255,255,255,.2);
+  font-family: 'Didact Gothic', sans-serif;
+  font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+  cursor: pointer; text-decoration: none; display: inline-block;
+  transition: all .3s;
+}
+.btn-ghost-white:hover { border-color: var(--gold); color: var(--gold); }
+
+/* scroll cue */
+.hero-scroll {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  z-index: 4; display: flex; flex-direction: column; align-items: center; gap: .4rem;
+}
+.scroll-label {
+  font-size: .6rem; letter-spacing: .25em; text-transform: uppercase;
+  color: rgba(255,255,255,.3);
+}
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, rgba(255,255,255,.3), transparent);
+  animation: scrollDrop 2s ease-in-out infinite;
+}
+@keyframes scrollDrop {
+  0%,100% { transform: scaleY(1); transform-origin: top; opacity: .5; }
+  50%      { transform: scaleY(.5); opacity: 1; }
+}
+
+/* ══════════════════════════════════════════
+   GOLD TICKER
+══════════════════════════════════════════ */
+.ticker { background: var(--ink); border-top: 1px solid rgba(201,168,76,.2); padding: .9rem 0; overflow: hidden; }
+.ticker-track {
+  display: inline-flex; gap: 3rem; white-space: nowrap;
+  animation: slide 30s linear infinite;
+}
+.ticker-track span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: .85rem; font-style: italic;
+  color: rgba(201,168,76,.6); letter-spacing: .1em;
+}
+.ticker-track span::before { content: '◆  '; font-style: normal; font-size: .55rem; }
+@keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ══════════════════════════════════════════
+   SECTION LABELS
+══════════════════════════════════════════ */
+.eyebrow {
+  font-size: .65rem; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--gold); display: flex; align-items: center; gap: .8rem;
+  margin-bottom: 1.2rem;
+}
+.eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+.display-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  font-weight: 300; line-height: 1.1; color: var(--ink);
+  letter-spacing: -.01em;
+}
+.display-title em { font-style: italic; color: var(--gold); }
+
+/* ══════════════════════════════════════════
+   CREATIONS — ASYMMETRIC GRID
+══════════════════════════════════════════ */
+.creations { padding: 8rem 6%; max-width: 1400px; margin: 0 auto; }
+.creations-header {
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: flex-end; margin-bottom: 4rem; gap: 2rem;
+}
+.creations-header p {
+  font-size: .95rem; color: var(--silver);
+  line-height: 1.9; max-width: 380px; font-weight: 400;
+}
+.see-more {
+  text-decoration: none; color: var(--silver);
+  font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+  border-bottom: 1px solid var(--border); padding-bottom: .15rem;
+  transition: all .3s; white-space: nowrap;
+}
+.see-more:hover { color: var(--gold); border-color: var(--gold); }
+
+/* Grid layout: featured large + 3 small */
+.creations-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.card { background: var(--off); position: relative; overflow: hidden; }
+.card-featured { grid-row: 1 / 3; }
+.card-img {
+  width: 100%; height: 100%; min-height: 320px;
+  object-fit: cover; display: block;
+  filter: brightness(.92) saturate(.95);
+  transition: transform .7s ease, filter .5s;
+}
+.card-featured .card-img { min-height: 700px; }
+.card:hover .card-img { transform: scale(1.04); filter: brightness(.82) saturate(1.1); }
+.card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(8,8,8,.85) 0%, rgba(8,8,8,.3) 45%, transparent 70%);
+  opacity: 0; transition: opacity .4s;
+}
+.card:hover .card-overlay { opacity: 1; }
+.card-body {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 2rem 1.8rem; z-index: 2;
+  transform: translateY(8px); transition: transform .4s;
+}
+.card:hover .card-body { transform: translateY(0); }
+.card-tag {
+  font-size: .62rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: .4rem;
+  opacity: 0; transition: opacity .4s .05s;
+}
+.card:hover .card-tag { opacity: 1; }
+.card-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 400; color: var(--white);
+  margin-bottom: .3rem; line-height: 1.2;
+}
+.card-featured .card-name { font-size: 2.2rem; }
+.card-sub {
+  font-size: .82rem; color: rgba(255,255,255,.55);
+  line-height: 1.6;
+  opacity: 0; transition: opacity .4s .1s;
+  max-width: 300px;
+}
+.card:hover .card-sub { opacity: 1; }
+.card-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; color: var(--gold-light);
+  margin-top: .8rem;
+  opacity: 0; transition: opacity .4s .15s;
+}
+.card:hover .card-price { opacity: 1; }
+.card-badge {
+  position: absolute; top: 1.2rem; right: 1.2rem; z-index: 3;
+  background: var(--gold); color: var(--ink);
+  font-size: .6rem; letter-spacing: .14em; text-transform: uppercase;
+  padding: .3rem .8rem;
+}
+.card-add {
+  position: absolute; top: 1.2rem; left: 1.2rem; z-index: 3;
+  background: rgba(8,8,8,.7); color: var(--white);
+  border: 1px solid rgba(255,255,255,.15);
+  width: 36px; height: 36px; cursor: pointer;
+  font-size: 1.2rem; line-height: 36px; text-align: center;
+  opacity: 0; transition: all .3s; backdrop-filter: blur(8px);
+}
+.card:hover .card-add { opacity: 1; }
+.card-add:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+
+/* ══════════════════════════════════════════
+   MAISON — SPLIT DARK SECTION
+══════════════════════════════════════════ */
+.maison { background: var(--ink); padding: 8rem 6%; }
+.maison-inner {
+  max-width: 1300px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 7rem; align-items: center;
+}
+.maison-imgs {
+  position: relative;
+}
+.maison-img-main {
+  width: 100%; height: 540px; object-fit: cover;
+  display: block; filter: brightness(.85);
+}
+.maison-img-float {
+  position: absolute; bottom: -2.5rem; right: -2.5rem;
+  width: 48%; height: 240px; object-fit: cover;
+  display: block; filter: brightness(.9);
+  border: 4px solid var(--ink);
+}
+.maison-text .eyebrow { color: var(--gold); }
+.maison-text .eyebrow::before { background: var(--gold); }
+.maison-text .display-title { color: var(--white); }
+.maison-text .display-title em { color: var(--gold); }
+.maison-text p {
+  font-size: .95rem; color: rgba(255,255,255,.45);
+  line-height: 2; margin-top: 1.5rem; font-weight: 400;
+}
+.maison-text p + p { margin-top: 1rem; }
+.maison-signature {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-style: italic; font-weight: 300;
+  color: var(--gold); margin-top: 2.5rem; display: block;
+}
+.maison-stats {
+  display: flex; gap: 2.5rem; margin-top: 2.5rem;
+  padding-top: 2.5rem; border-top: 1px solid rgba(201,168,76,.15);
+}
+.mstat {}
+.mstat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem; font-weight: 300; color: var(--gold);
+  line-height: 1;
+}
+.mstat-label {
+  font-size: .62rem; letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(255,255,255,.3); margin-top: .3rem;
+}
+
+/* ══════════════════════════════════════════
+   BESPOKE CAKES
+══════════════════════════════════════════ */
+.bespoke {
+  padding: 8rem 6%;
+  background: var(--champagne);
+}
+.bespoke-inner {
+  max-width: 1300px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 7rem; align-items: center;
+}
+.bespoke-img { position: relative; }
+.bespoke-img img {
+  width: 100%; height: 620px; object-fit: cover;
+  display: block;
+  box-shadow: 0 40px 100px rgba(8,8,8,.18);
+}
+.bespoke-ornament {
+  position: absolute; top: -1.5rem; left: -1.5rem;
+  width: 80px; height: 80px;
+  border: 1px solid var(--gold); opacity: .4;
+}
+.bespoke-ornament2 {
+  position: absolute; bottom: -1.5rem; right: -1.5rem;
+  width: 80px; height: 80px;
+  border: 1px solid var(--gold); opacity: .4;
+}
+.bespoke-text {}
+.bespoke-text p {
+  font-size: .95rem; color: rgba(8,8,8,.55);
+  line-height: 2; margin-top: 1.5rem;
+}
+.steps { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+.step { display: flex; gap: 1.4rem; align-items: flex-start; }
+.step-num {
+  width: 32px; height: 32px; flex-shrink: 0;
+  border: 1px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: .9rem; font-weight: 400; color: var(--gold);
+}
+.step-body h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-weight: 400; color: var(--ink);
+  margin-bottom: .2rem;
+}
+.step-body p {
+  font-size: .85rem; color: var(--silver); line-height: 1.7; margin-top: 0;
+}
+.bespoke-text .btn-champagne { margin-top: 2.5rem; }
+
+/* ══════════════════════════════════════════
+   GALLERY — HORIZONTAL SCROLL
+══════════════════════════════════════════ */
+.gallery-section {
+  background: var(--ink); padding: 5rem 0;
+}
+.gallery-eyebrow {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-style: italic; font-weight: 300;
+  color: rgba(201,168,76,.5); letter-spacing: .2em;
+  margin-bottom: 2rem;
+}
+.gallery-row {
+  display: flex; gap: 2px; overflow-x: auto; padding: 0 3%;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.gallery-row::-webkit-scrollbar { display: none; }
+.g-item {
+  flex: 0 0 clamp(240px, 22vw, 340px);
+  height: clamp(300px, 35vw, 460px);
+  overflow: hidden; scroll-snap-align: start; position: relative;
+}
+.g-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  display: block; filter: brightness(.75) saturate(.85);
+  transition: all .6s ease;
+}
+.g-item:hover img {
+  transform: scale(1.06); filter: brightness(.95) saturate(1.1);
+}
+
+/* ══════════════════════════════════════════
+   MENU ORARI / INFO
+══════════════════════════════════════════ */
+.info-bar { background: var(--off); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.info-bar-inner {
+  max-width: 1300px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  divide: var(--border);
+}
+.info-col {
+  padding: 4rem 3.5rem;
+  border-right: 1px solid var(--border);
+}
+.info-col:last-child { border-right: none; }
+.info-col-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 400; color: var(--ink);
+  margin-bottom: 1.5rem; padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.info-col p, .info-row {
+  font-size: .85rem; color: var(--silver); line-height: 1.9;
+}
+.info-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.info-row + .info-row { margin-top: .25rem; }
+.info-row span { color: var(--gold); font-size: .82rem; }
+.info-col a { color: var(--gold); text-decoration: none; font-size: .85rem; }
+.info-col a:hover { text-decoration: underline; }
+
+/* ══════════════════════════════════════════
+   NEWSLETTER
+══════════════════════════════════════════ */
+.newsletter {
+  background: var(--ink); padding: 8rem 6%;
+  position: relative; overflow: hidden;
+}
+.newsletter::before {
+  content: 'MAISON'; position: absolute;
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18rem; font-weight: 300; font-style: italic;
+  color: rgba(201,168,76,.03); white-space: nowrap;
+  pointer-events: none; letter-spacing: -.05em;
+}
+.nl-inner { max-width: 520px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+.nl-eyebrow { font-size: .65rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+.nl-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 300;
+  color: var(--white); margin-bottom: 1rem; line-height: 1.15;
+}
+.nl-title em { font-style: italic; color: var(--gold); }
+.nl-sub { font-size: .88rem; color: rgba(255,255,255,.35); line-height: 1.8; margin-bottom: 2.5rem; }
+.nl-form { display: flex; }
+.nl-input {
+  flex: 1; background: rgba(255,255,255,.05);
+  border: 1px solid rgba(201,168,76,.2); border-right: none;
+  color: var(--white); padding: 1rem 1.3rem;
+  font-family: 'Didact Gothic', sans-serif; font-size: .85rem;
+  outline: none; transition: border-color .3s;
+}
+.nl-input::placeholder { color: rgba(255,255,255,.2); }
+.nl-input:focus { border-color: var(--gold); }
+.nl-btn {
+  background: var(--gold); color: var(--ink);
+  border: none; padding: 1rem 1.8rem;
+  font-family: 'Didact Gothic', sans-serif;
+  font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+  cursor: pointer; transition: background .3s;
+}
+.nl-btn:hover { background: var(--gold-light); }
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+footer {
+  background: #050505; padding: 5rem 6% 2.5rem;
+}
+.footer-top {
+  max-width: 1300px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr;
+  gap: 3rem; padding-bottom: 4rem;
+  border-bottom: 1px solid rgba(201,168,76,.1);
+  margin-bottom: 2.5rem;
+}
+.footer-brand {}
+.footer-brand-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 300; letter-spacing: .12em;
+  color: var(--champagne); text-transform: uppercase; display: block; margin-bottom: .3rem;
+}
+.footer-brand-sub {
+  font-size: .6rem; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--gold); display: block; margin-bottom: 1.2rem;
+}
+.footer-brand p { font-size: .82rem; color: rgba(255,255,255,.25); line-height: 1.9; max-width: 240px; }
+.footer-col h4 {
+  font-size: .62rem; letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(255,255,255,.2); margin-bottom: 1.3rem;
+  font-family: 'Didact Gothic', sans-serif;
+}
+.footer-col a {
+  display: block; text-decoration: none;
+  color: rgba(255,255,255,.4); font-size: .85rem;
+  margin-bottom: .65rem; transition: color .25s;
+  font-family: 'Didact Gothic', sans-serif;
+}
+.footer-col a:hover { color: var(--gold); }
+.footer-bottom {
+  max-width: 1300px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+}
+.footer-copy { font-size: .7rem; color: rgba(255,255,255,.15); letter-spacing: .08em; }
+.footer-socials { display: flex; gap: .6rem; }
+.footer-socials a {
+  width: 32px; height: 32px; border: 1px solid rgba(201,168,76,.2);
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; font-size: .85rem;
+  transition: all .3s;
+}
+.footer-socials a:hover { border-color: var(--gold); background: rgba(201,168,76,.1); }
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  .creations-grid { grid-template-columns: 1fr 1fr; }
+  .card-featured { grid-row: auto; }
+  .card-featured .card-img { min-height: 400px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+}
+@media (max-width: 900px) {
+  .hero-content { grid-template-columns: 1fr; gap: 2rem; }
+  .hero h1 { font-size: clamp(3rem, 8vw, 5rem); }
+  .maison-inner { grid-template-columns: 1fr; gap: 4rem; }
+  .maison-imgs { display: none; }
+  .bespoke-inner { grid-template-columns: 1fr; gap: 4rem; }
+  .bespoke-img { display: none; }
+  .info-bar-inner { grid-template-columns: 1fr; }
+  .info-col { border-right: none; border-bottom: 1px solid var(--border); padding: 2.5rem 5%; }
+  .info-col:last-child { border-bottom: none; }
+  .creations-header { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  nav { padding: 0 5%; }
+  .nav-center, .nav-right .btn-reserve { display: none; }
+  .hamburger { display: flex; }
+  .topbar { display: none; }
+  .creations-grid { grid-template-columns: 1fr; }
+  .card-featured .card-img { min-height: 320px; }
+  .card-featured .card-name { font-size: 1.8rem; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) {
+  .hero h1 { font-size: 3rem; }
+  .hero-btns { flex-direction: column; }
+  .btn-champagne, .btn-ghost-white { text-align: center; }
+  .footer-top { grid-template-columns: 1fr; }
+  .nl-form { flex-direction: column; }
+  .nl-input { border-right: 1px solid rgba(201,168,76,.2); border-bottom: none; }
+  .creations { padding: 4rem 4%; }
+  .maison-stats { flex-wrap: wrap; gap: 1.5rem; }
+}
+
+/* ══════════════════════════════════════════
+   ENTRY ANIMATIONS
+══════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-eyebrow { animation: fadeUp .8s ease both; }
+.hero h1      { animation: fadeUp .8s .15s ease both; }
+.hero p       { animation: fadeUp .8s .3s  ease both; }
+.hero-btns    { animation: fadeUp .8s .45s ease both; }
+
+</style>
+</head>
+<body>
+
+<!-- ─── TOP BAR ─── -->
+<div class="topbar">
+  <span class="topbar-item">Spedizioni in tutta Italia</span>
+  <span class="topbar-sep">◆</span>
+  <span class="topbar-item">Torte su misura: <strong>72h di anticipo</strong></span>
+  <span class="topbar-sep">◆</span>
+  <span class="topbar-item">Aperto ogni giorno · <strong>08:00 – 20:00</strong></span>
+</div>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="nav-logo">
+    Maison Dorée
+    <span>Haute Pâtisserie · Milano</span>
+  </div>
+  <ul class="nav-center">
+    <li><a href="#creations">Creazioni</a></li>
+    <li><a href="#maison">La Maison</a></li>
+    <li><a href="#bespoke">Su misura</a></li>
+    <li><a href="#info">Boutique</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#newsletter" class="btn-reserve">Ordina</a>
+    <button class="hamburger" onclick="document.querySelector('.mobile-menu').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ─── MOBILE MENU ─── -->
+<div class="mobile-menu">
+  <button class="mobile-close" onclick="document.querySelector('.mobile-menu').classList.remove('open')">✕ &nbsp;Chiudi</button>
+  <a href="#creations" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Creazioni</a>
+  <a href="#maison"    onclick="document.querySelector('.mobile-menu').classList.remove('open')">La Maison</a>
+  <a href="#bespoke"   onclick="document.querySelector('.mobile-menu').classList.remove('open')">Su misura</a>
+  <a href="#info"      onclick="document.querySelector('.mobile-menu').classList.remove('open')">Boutique</a>
+  <a href="#newsletter" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Ordina</a>
+</div>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <div class="hero-left-text">
+      <div class="hero-eyebrow">Haute Pâtisserie · Dal 1994</div>
+      <h1>
+        L'arte<br>del dolce<br>
+        <em>elevata.</em>
+      </h1>
+    </div>
+    <div class="hero-right-text">
+      <p>Ogni creazione nasce da ingredienti d'eccellenza e dalla mano dei nostri Maîtres Pâtissiers. Non facciamo dolci. Creiamo esperienze.</p>
+      <div class="hero-btns">
+        <a href="#creations" class="btn-champagne">Scopri le creazioni</a>
+        <a href="#bespoke"   class="btn-ghost-white">Torte su misura</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span class="scroll-label">Scorri</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ─── TICKER ─── -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>Pasticceria d'Autore</span><span>Torte Nuziali</span><span>Cioccolaterie Belghe</span>
+    <span>Macarons Parigini</span><span>Viennoiserie</span><span>Catering Privato</span>
+    <span>Consegna a domicilio</span><span>Corsi di pasticceria</span>
+    <span>Pasticceria d'Autore</span><span>Torte Nuziali</span><span>Cioccolaterie Belghe</span>
+    <span>Macarons Parigini</span><span>Viennoiserie</span><span>Catering Privato</span>
+    <span>Consegna a domicilio</span><span>Corsi di pasticceria</span>
+  </div>
+</div>
+
+<!-- ─── CREAZIONI ─── -->
+<section class="creations" id="creations">
+  <div class="creations-header">
+    <div>
+      <div class="eyebrow">Le nostre creazioni</div>
+      <h2 class="display-title">Specialità<br><em>del giorno.</em></h2>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:1rem;">
+      <p>Selezioniamo ogni mattina le migliori creazioni dei nostri Maîtres Pâtissiers, disponibili fino ad esaurimento.</p>
+      <a href="#" class="see-more">Vedi il menu completo →</a>
+    </div>
+  </div>
+
+  <div class="creations-grid">
+
+    <!-- FEATURED -->
+    <div class="card card-featured">
+      <img class="card-img" src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=900&auto=format&fit=crop&q=85" alt="Torta Nuziale" loading="eager">
+      <span class="card-badge">In evidenza</span>
+      <button class="card-add" onclick="alert('Aggiunto ✦')">+</button>
+      <div class="card-overlay"></div>
+      <div class="card-body">
+        <div class="card-tag">Torte d'Autore</div>
+        <div class="card-name">Saint-Honoré alla Vaniglia Bourbon</div>
+        <div class="card-sub">Sfoglia caramellata, crema Chiboust alla vaniglia Madagascar, bignè glassati e caramello dorato.</div>
+        <div class="card-price">€ 8,50 · fetta — € 68 · torta intera</div>
+      </div>
+    </div>
+
+    <!-- CARD 1 -->
+    <div class="card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&auto=format&fit=crop&q=80" alt="Macarons" loading="lazy">
+      <button class="card-add" onclick="alert('Aggiunto ✦')">+</button>
+      <div class="card-overlay"></div>
+      <div class="card-body">
+        <div class="card-tag">Macarons</div>
+        <div class="card-name">Macaron Ispahan</div>
+        <div class="card-sub">Rosa, lampone e litchi — il classico di Pierre Hermé reinterpretato.</div>
+        <div class="card-price">€ 3,80</div>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&auto=format&fit=crop&q=80" alt="Torta Cioccolato" loading="lazy">
+      <span class="card-badge">Novità</span>
+      <button class="card-add" onclick="alert('Aggiunto ✦')">+</button>
+      <div class="card-overlay"></div>
+      <div class="card-body">
+        <div class="card-tag">Entremet</div>
+        <div class="card-name">Opéra al Fondente 72%</div>
+        <div class="card-sub">Strati di biscuit joconde, ganache aromatizzata e glassa specchio nera.</div>
+        <div class="card-price">€ 7,00</div>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=600&auto=format&fit=crop&q=80" alt="Tarte Citron" loading="lazy">
+      <button class="card-add" onclick="alert('Aggiunto ✦')">+</button>
+      <div class="card-overlay"></div>
+      <div class="card-body">
+        <div class="card-tag">Crostate</div>
+        <div class="card-name">Tarte Citron Meringuée</div>
+        <div class="card-sub">Frolla bretone, curd di limone di Sicilia, meringue italienne tostata.</div>
+        <div class="card-price">€ 5,50</div>
+      </div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&auto=format&fit=crop&q=80" alt="Viennoiserie" loading="lazy">
+      <button class="card-add" onclick="alert('Aggiunto ✦')">+</button>
+      <div class="card-overlay"></div>
+      <div class="card-body">
+        <div class="card-tag">Viennoiserie</div>
+        <div class="card-name">Croissant Grand Cru</div>
+        <div class="card-sub">Burro Bordier 84% m.g., sfogliatura a 27 strati, lievitazione 48h.</div>
+        <div class="card-price">€ 3,20</div>
+      </div>
+    </div>
+
+    <!-- CARD 5 -->
+    <div class="card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&auto=format&fit=crop&q=80" alt="Éclair" loading="lazy">
+      <span class="card-badge">Best seller</span>
+      <button class="card-add" onclick="alert('Aggiunto ✦')">+</button>
+      <div class="card-overlay"></div>
+      <div class="card-body">
+        <div class="card-tag">Pasticcini</div>
+        <div class="card-name">Éclair Café-Cardamome</div>
+        <div class="card-sub">Pasta choux, crema leggerissima al caffè d'Etiopia e cardamomo verde.</div>
+        <div class="card-price">€ 4,80</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── MAISON ─── -->
+<section class="maison" id="maison">
+  <div class="maison-inner">
+    <div class="maison-imgs">
+      <img class="maison-img-main" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&auto=format&fit=crop&q=85" alt="Chef pasticciere" loading="lazy">
+      <img class="maison-img-float" src="https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=500&auto=format&fit=crop&q=80" alt="Dettaglio dolce" loading="lazy">
+    </div>
+    <div class="maison-text">
+      <div class="eyebrow">La nostra storia</div>
+      <h2 class="display-title">
+        Trent'anni di<br><em>perfezione artigianale.</em>
+      </h2>
+      <p>Maison Dorée nasce nel 1994 da un sogno: portare a Milano la precisione e l'eleganza della haute pâtisserie parigina, senza rinunciare all'anima italiana. Tutto è artigianale, tutto è fatto qui — dalle 4 del mattino.</p>
+      <p>Collaboriamo con produttori selezionati: cacao monorigine dall'Ecuador, burro di centrifuga dalla Normandia, vaniglia Bourbon dal Madagascar, uova biologiche a chilometro zero. Nessun compromesso.</p>
+      <span class="maison-signature">— Julien & Chiara Moreau, Maîtres Pâtissiers</span>
+      <div class="maison-stats">
+        <div class="mstat">
+          <div class="mstat-num">30+</div>
+          <div class="mstat-label">Anni di storia</div>
+        </div>
+        <div class="mstat">
+          <div class="mstat-num">12</div>
+          <div class="mstat-label">Premi nazionali</div>
+        </div>
+        <div class="mstat">
+          <div class="mstat-num">4:00</div>
+          <div class="mstat-label">Inizia la giornata</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BESPOKE ─── -->
+<section class="bespoke" id="bespoke">
+  <div class="bespoke-inner">
+    <div class="bespoke-img">
+      <div class="bespoke-ornament"></div>
+      <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=800&auto=format&fit=crop&q=85" alt="Torta su misura" loading="lazy">
+      <div class="bespoke-ornament2"></div>
+    </div>
+    <div class="bespoke-text">
+      <div class="eyebrow">Personalizzazione</div>
+      <h2 class="display-title">La tua torta,<br><em>unica come voi.</em></h2>
+      <p>Matrimoni, anniversari, battesimi, presentazioni aziendali. Ogni torta che creiamo è un pezzo unico, progettato attorno a voi.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">I</div>
+          <div class="step-body">
+            <h4>Consultazione privata</h4>
+            <p>Un incontro con il nostro Maître per capire la vostra visione, i gusti e il numero degli ospiti.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">II</div>
+          <div class="step-body">
+            <h4>Progetto visivo</h4>
+            <p>Entro 48h ricevete sketches e una proposta di abbinamenti di sapori, con preventivo incluso.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">III</div>
+          <div class="step-body">
+            <h4>Degustazione in boutique</h4>
+            <p>Assaggiate gli abbinamenti proposti e raffinate insieme ogni dettaglio.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">IV</div>
+          <div class="step-body">
+            <h4>Consegna impeccabile</h4>
+            <p>La vostra torta arriva nel giorno stabilito, in temperatura, protetta e pronta a stupire.</p>
+          </div>
+        </div>
+      </div>
+      <a href="#newsletter" class="btn-champagne">Richiedi una consultazione</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GALLERY ─── -->
+<div class="gallery-section">
+  <div class="gallery-eyebrow">— Atelier —</div>
+  <div class="gallery-row">
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500&auto=format&fit=crop&q=80" alt="" loading="lazy"></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=500&auto=format&fit=crop&q=80" alt="" loading="lazy"></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=500&auto=format&fit=crop&q=80" alt="" loading="lazy"></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?w=500&auto=format&fit=crop&q=80" alt="" loading="lazy"></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=500&auto=format&fit=crop&q=80" alt="" loading="lazy"></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=500&auto=format&fit=crop&q=80" alt="" loading="lazy"></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500&auto=format&fit=crop&q=80" alt="" loading="lazy"></div>
+  </div>
+</div>
+
+<!-- ─── INFO ─── -->
+<div class="info-bar" id="info">
+  <div class="info-bar-inner">
+    <div class="info-col">
+      <div class="info-col-title">Orari Boutique</div>
+      <div class="info-row">Lunedì – Venerdì <span>08:00 – 20:00</span></div>
+      <div class="info-row">Sabato <span>07:30 – 21:00</span></div>
+      <div class="info-row">Domenica <span>08:00 – 14:00</span></div>
+      <div class="info-row">Festivi <span>09:00 – 13:00</span></div>
+    </div>
+    <div class="info-col">
+      <div class="info-col-title">Dove Trovarci</div>
+      <p>
+        Via Montenapoleone 8<br>
+        20121 Milano (MI)<br><br>
+        MM3 · Montenapoleone — 1 min<br>
+        Parcheggio convenzionato Garage Duomo<br><br>
+        <a href="#">Apri su Google Maps →</a>
+      </p>
+    </div>
+    <div class="info-col">
+      <div class="info-col-title">Contatti</div>
+      <p>
+        Tel: <a href="tel:+390212345678">02 1234 5678</a><br>
+        WhatsApp: <a href="#">+39 333 000 1234</a><br>
+        Email: <a href="#">bonjour@maisondoree.it</a><br><br>
+        Per torte su misura e catering<br>
+        si prega di contattarci almeno <strong style="color:var(--gold)">72 ore prima.</strong>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── NEWSLETTER ─── -->
+<section class="newsletter" id="newsletter">
+  <div class="nl-inner">
+    <div class="nl-eyebrow">Restez avec nous</div>
+    <h2 class="nl-title">Il buono,<br><em>ogni settimana.</em></h2>
+    <p class="nl-sub">Iscriviti per ricevere le specialità del giorno, ricette esclusive e inviti agli eventi privati in boutique.</p>
+    <div class="nl-form">
+      <input class="nl-input" type="email" placeholder="vostra@email.it">
+      <button class="nl-btn" onclick="alert('Bienvenue ✦ Siete tra i nostri!')">Iscriviti</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="footer-brand-logo">Maison Dorée</span>
+      <span class="footer-brand-sub">Haute Pâtisserie · Milano · dal 1994</span>
+      <p>Artigiani del dolce. Ogni creazione nasce con rispetto per la tradizione e passione per l'eccellenza.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Creazioni</h4>
+      <a href="#">Pasticcini</a>
+      <a href="#">Entremet & Torte</a>
+      <a href="#">Viennoiserie</a>
+      <a href="#">Macarons</a>
+      <a href="#">Cioccolateria</a>
+    </div>
+    <div class="footer-col">
+      <h4>Servizi</h4>
+      <a href="#">Torte su misura</a>
+      <a href="#">Catering eventi</a>
+      <a href="#">Corsi privati</a>
+      <a href="#">Gift box</a>
+    </div>
+    <div class="footer-col">
+      <h4>Maison</h4>
+      <a href="#">La nostra storia</a>
+      <a href="#">I nostri Maîtres</a>
+      <a href="#">Sostenibilità</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Lavora con noi</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Maison Dorée di Moreau & C. Srl — P.IVA 09876543210 — Via Montenapoleone 8, Milano</span>
+    <div class="footer-socials">
+      <a href="#" title="Instagram">📷</a>
+      <a href="#" title="Pinterest">📌</a>
+      <a href="#" title="TikTok">🎵</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
